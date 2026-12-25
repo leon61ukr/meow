@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#eaeaea">
-  <title>Котик-курсор</title>
-  <meta name="description" content="Котик бігає за курсором, грається з клубком і засинає, коли ти відпочиваєш.">
+  <title>котик</title>
+  <meta name="description" content="Котик бігає за пальцем або курсором, грається з клубком і засинає, коли ти відпочиваєш.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221.57%202.11%2061.39%2061.39%22%3E%3Cpath%20d%3D%22M9%206C8%205%206%206%206%208L9%2041C10%2050%2018%2054%2027%2053L38%2052C41%2056%2045%2060%2051%2060C56%2060%2060%2056%2058%2052C57%2050%2054%2050%2053%2052C52%2054%2049%2053%2047%2050C52%2045%2053%2039%2051%2033L52%2017C52%2014%2049%2013%2047%2015L37%2024C34%2023%2031%2023%2028%2024Z%22%20fill%3D%22%23f6f6f3%22%20stroke%3D%22%23f6f6f3%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%206C8%205%206%206%206%208L9%2041C10%2050%2018%2054%2027%2053L38%2052C41%2056%2045%2060%2051%2060C56%2060%2060%2056%2058%2052C57%2050%2054%2050%2053%2052C52%2054%2049%2053%2047%2050C52%2045%2053%2039%2051%2033L52%2017C52%2014%2049%2013%2047%2015L37%2024C34%2023%2031%2023%2028%2024Z%22%20fill%3D%22%23050505%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9b53a%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2237%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2236%22%20r%3D%224.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <style>
 :root {
@@ -359,6 +359,136 @@ noscript { display: block; margin: 40vh auto; text-align: center }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important }
 }
+
+/* Compact touch hint. The hit area is larger than its drawing. */
+#cats #gestures {
+    display: grid;
+    place-items: center;
+    position: relative;
+    color: #464643;
+    background: transparent;
+    box-shadow: none;
+}
+#cats #gestures svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#cats #gestures .wave { stroke: #94701c }
+#cats #gestures:active, #cats #gestures[aria-expanded=true] { background: #ffffff9c }
+#gestures.motion-on::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: 6px;
+    border-radius: 50%;
+    background: #ce9112;
+    width: 6px;
+    height: 6px;
+}
+#gesture-guide:not([open]) { display: none }
+#gesture-guide {
+    --gap-x: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --gap-y: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    border: 0;
+    width: min(360px, 100vw - 2 * var(--gap-x));
+    max-width: none;
+    max-height: calc(100% - 2 * var(--gap-y));
+    max-height: calc(100dvh - 2 * var(--gap-y));
+    padding: 13px 15px 16px;
+    border-radius: 22px;
+    margin: auto;
+    background: #fdfdfc;
+    box-shadow: 0 0 0 1px #0001, 0 14px 45px #0002;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: #1c1c1b;
+}
+#gesture-guide::backdrop { background: rgb(18 18 15 / 21%) }
+#gesture-guide :is(h2,h3,p) { margin: 0 }
+#gesture-guide header { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#gesture-guide h2 { font-size: 21px; letter-spacing:-.45px; padding-left:2px }
+#gesture-guide h3 { font-size: 15px; letter-spacing:-.25px }
+#close-guide { position:relative; width:34px;height:34px; border-radius:50%; background:#efefed; display:grid;place-items:center }
+#close-guide::before {content:""; position:absolute; inset:-5px}
+#close-guide:focus:not(:focus-visible) {outline:none}
+#close-guide svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
+#gesture-guide .guide-tip {color:#62625c;font-size:13px;padding:3px 0 12px 2px}
+#tricks {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#tricks button {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:5px 5px 9px;
+    border-radius:14px;
+    background:#efefed;
+    text-align:center;
+}
+#tricks button:active { background: #f6e8bf }
+#tricks canvas {width:78px;height:56px; pointer-events:none}
+#tricks b {font-size:13.5px; font-weight:650; line-height:1.3; letter-spacing:-.2px}
+#tricks span {font-size:12px; color:#61615b; margin-top:2px; text-wrap:balance}
+#motion-box {margin:12px 2px 0; padding-top:9px; border-top:1px solid #e7e7e3}
+#motion-toggle {
+    min-height:38px;
+    position:relative;
+    background:#f0bc43;
+    color:#1b1a14;
+    font-weight:600;
+    font-size:13px;
+    padding:0 13px;
+    border-radius:22px;
+}
+#motion-toggle:after {content:"";position:absolute;inset:-3px}
+#motion-toggle[aria-pressed=true] {background:#eaeae8}
+#motion-toggle:disabled {opacity:.6}
+#gesture-guide #motion-info, #gesture-guide #motion-status:not(:empty) {color:#55554f;font-size:12.5px;line-height:1.4;margin-top:7px}
+#gesture-guide #motion-status:not(:empty) {color:#276541;font-weight:500}
+#gesture-guide #motion-status.problem:not(:empty) {color:#904315}
+#motion-preference {display:flex; align-items:center; gap:8px; font-size:12px; margin:10px 2px 0}
+#motion-preference input {flex:none;width:18px;height:18px;accent-color:#a0710f}
+@media (max-height: 590px) and (min-width: 560px) {
+    #gesture-guide { width: min(560px, 100vw - 2 * var(--gap-x)); padding: 10px 13px }
+    #tricks { grid-template-columns: repeat(3,1fr) }
+    #tricks canvas {width:55px;height:39.49px}
+    #tricks button {padding:2px 2px 5px}
+    #gesture-guide .guide-tip { padding-bottom:6px; padding-top:0 }
+    #gesture-guide #motion-info {margin-top:3px}
+    #motion-box {margin-top:7px; padding-top:5px}
+}
+
+@media (max-height: 630px) and (max-width: 559px) {
+    #gesture-guide {padding:10px 12px 12px}
+    #gesture-guide .guide-tip {padding:1px 0 7px 1px}
+    #tricks {gap:6px}
+    #tricks button {padding:3px 4px 6px}
+    #tricks canvas {width:56px;height:40px}
+    #motion-box {margin-top:8px;padding-top:6px}
+    #gesture-guide #motion-info {margin-top:4px}
+}
+@media (max-height: 405px) and (min-width: 560px) {
+    #motion-box {display:grid;grid-template-columns:116px 1fr;gap:2px 12px;align-items:center}
+    #motion-box header {flex-direction:column;gap:4px}
+    #motion-box #motion-status {grid-column:1/-1}
+    #motion-toggle {min-height:34px}
+    #gesture-guide #motion-info {margin-top:0}
+}
+@media (max-height: 347px) and (min-width: 560px) {
+    #gesture-guide {padding:6px 10px 8px}
+    #gesture-guide .guide-tip {display:none}
+    #tricks {margin-top:4px}
+    #tricks canvas {width:45px;height:32px}
+}
 </style>
 </head>
 <body>
@@ -367,10 +497,42 @@ noscript { display: block; margin: 40vh auto; text-align: center }
     <div id="cats" role="group" aria-label="Вибери котика">
       <button type="button" data-coat="black" aria-pressed="true" aria-label="Чорний котик" title="Чорний котик"><canvas aria-hidden="true"></canvas></button>
       <button type="button" data-coat="orange" aria-pressed="false" aria-label="Рудий котик" title="Рудий котик"><canvas aria-hidden="true"></canvas></button>
+      <button id="gestures" type="button" hidden aria-haspopup="dialog" aria-controls="gesture-guide" aria-expanded="false" aria-label="Жести та рух телефона" title="Жести">
+        <svg viewBox="0 0 26 26" aria-hidden="true">
+          <path class="wave" d="M5.5 10a5.4 5.4 0 1 1 9.8-1.7M2.7 7a8.1 8.1 0 0 1 4-6"/>
+          <path d="M8.6 15.4V7.5a1.72 1.72 0 0 1 3.44 0v5.14-1.43a1.63 1.63 0 0 1 3.26 0v1.91-1.05a1.62 1.62 0 0 1 3.24 0v2.14-.6a1.58 1.58 0 0 1 3.16 0v3.16c0 4.5-2.6 7.2-6.5 7.2h-1.45c-2.36 0-3.95-.95-5.64-2.92L3.7 15.7c-1.3-1.72.85-3.72 2.49-2.33l2.41 2.03Z"/>
+        </svg>
+      </button>
     </div>
     <p class="sr-only">Рухай мишкою або проведи пальцем. Натисни на клубок або потягни його. Меню файла відкривається натисканням. Клавіша M — нявкнути, S — звук, L — анімація завантаження.</p>
     <noscript>Увімкни JavaScript, щоб погратися з котиком.</noscript>
   </main>
+  <dialog id="gesture-guide" aria-labelledby="guide-title">
+    <header>
+      <h2 id="guide-title">Жести</h2>
+      <button id="close-guide" type="button" aria-label="Закрити">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M5 15 15 5"/></svg>
+      </button>
+    </header>
+    <p class="guide-tip">Торкнися картки, щоб побачити рух.</p>
+    <div id="tricks">
+      <button type="button" data-trick="pawLeft"><canvas aria-hidden="true"></canvas><b>Ліва лапка</b><span>Короткий тап</span></button>
+      <button type="button" data-trick="pawRight"><canvas aria-hidden="true"></canvas><b>Права лапка</b><span>Утримуй 0,4 с</span></button>
+      <button type="button" data-trick="pawBoth"><canvas aria-hidden="true"></canvas><b>Обидві лапки</b><span>Тап двома пальцями</span></button>
+      <button type="button" data-trick="roll"><canvas aria-hidden="true"></canvas><b>Перекид</b><span>Проведи двома пальцями</span></button>
+      <button type="button" data-trick="spinFall"><canvas aria-hidden="true"></canvas><b>Оберт і падіння</b><span>Намалюй коло</span></button>
+      <button type="button" data-trick="purr360"><canvas aria-hidden="true"></canvas><b>Муркотіння</b><span>Повільно води туди-сюди</span></button>
+    </div>
+    <section id="motion-box">
+      <header>
+        <h3>Рух телефона</h3>
+        <button id="motion-toggle" type="button" aria-pressed="false" aria-describedby="motion-info motion-status">Увімкнути</button>
+      </header>
+      <p id="motion-info">Легенько струсни телефон, щоб котик замуркотів. Ще раз упродовж 2 секунд — і він закрутиться та впаде.</p>
+      <p id="motion-status" role="status" aria-live="polite"></p>
+    </section>
+    <label id="motion-preference" hidden><input id="full-motion" type="checkbox"> Показувати повні анімації попри системне зменшення руху</label>
+  </dialog>
   <script>
 // cat.js
 /* Cat cursor · @bitan_builds. Adapted from the supplied version for the standalone playground. */
@@ -4517,10 +4679,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                 up: .9,
                 demo: 1.6
             },
-            touchLift: 44,
-            tapMs: 260,
-            longPressMs: 480,
-            slop: 10
+            touchLift: 44
         };
         class Wq {
             constructor() {
@@ -4934,7 +5093,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                 yV(Q)
             }
             const xV = Oq.findIndex(t => t[0] === "root" && t[1] === "yaw");
-            function uV(t, Q, M) {
+            function uV(t, Q, M, detectShake = true) {
                 if (!isFinite(t) || !isFinite(Q))
                     return;
                 (M == null || !isFinite(M)) && (M = aV),
@@ -4958,7 +5117,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                 }),
                 GA.hist.length > 400 && GA.hist.splice(0, 200),
                 QA && NA(t - QA.px, Q - QA.py) > 18 && (QA = null),
-                !(u || QA) && rV.add(t, Q, M) && gq(M)
+                detectShake && !(u || QA) && rV.add(t, Q, M) && gq(M)
             }
             function gq(t) {
                 const Q = H = rV.read(t);
@@ -4987,9 +5146,9 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                 },
                 GA.seen = !1
             }
-            function r(t, Q, M, p) {
+            function r(t, Q, M, p, detectShake = true) {
                 if (Bq[t] || (t = "left"),
-                isFinite(Q) && isFinite(M) && Q != null && M != null && uV(Q, M, p),
+                isFinite(Q) && isFinite(M) && Q != null && M != null && uV(Q, M, p, detectShake),
                 QA = null,
                 FA = null,
                 qq = 0,
@@ -6105,177 +6264,42 @@ noscript { display: block; margin: 40vh auto; text-align: center }
             return VV(LA.idle.pose(0), _q),
             Pq.set(_q),
             b;
-            function _(t, Q) {
-                const M = t || window
-                  , p = M.document || M.ownerDocument || M
-                  , J = []
-                  , u = Object.assign({
-                    touchLift: pA.touchLift
-                }, Q)
-                  , D = (d, BA, WA, x) => {
-                    d.addEventListener(BA, WA, x),
-                    J.push( () => d.removeEventListener(BA, WA, x))
+            // Touch input and interactions with objects are routed separately in app.js.
+            function _(target = window) {
+                const doc = target.document || target.ownerDocument || document;
+                const off = [];
+                function listen(el, type, fn, options) {
+                    el.addEventListener(type, fn, options);
+                    off.push(() => el.removeEventListener(type, fn, options));
                 }
-                  , U = d => d.timeStamp > 0 ? d.timeStamp : performance.now()
-                  , k = new Map;
-                let N = null
-                  , v = null
-                  , O = 0
-                  , oA = -1e9;
-                const tA = (d, BA, WA) => {
-                    WA - oA < 60 || (oA = WA,
-                    r("right", d, BA, WA))
-                }
-                  , qA = (d, BA) => {
-                    const WA = d.getCoalescedEvents ? d.getCoalescedEvents() : null;
-                    if (WA && WA.length)
-                        for (const x of WA)
-                            BA(x);
-                    else
-                        BA(d)
-                }
-                ;
-                D(M, "pointermove", d => {
-                    if (d.pointerType !== "touch") {
-                        qA(d, WA => uV(WA.clientX, WA.clientY, U(WA)));
-                        return
-                    }
-                    const BA = k.get(d.pointerId);
-                    if (BA) {
-                        if (v) {
-                            const WA = BA.x - d.clientX
-                              , x = BA.y - d.clientY;
-                            BA.x = d.clientX,
-                            BA.y = d.clientY,
-                            !v.moved && NA(BA.x - BA.x0, BA.y - BA.y0) > pA.slop && (v.moved = !0),
-                            v.moved && $q(WA, x, U(d));
-                            return
-                        }
-                        BA === N && (BA.x = d.clientX,
-                        BA.y = d.clientY,
-                        !BA.drag && NA(BA.x - BA.x0, BA.y - BA.y0) > pA.slop && (BA.drag = !0,
-                        clearTimeout(O)),
-                        BA.drag && qA(d, WA => uV(WA.clientX, WA.clientY - u.touchLift, U(WA))))
-                    }
-                }
-                , {
-                    passive: !0
-                }),
-                D(M, "pointerdown", d => {
-                    if (d.pointerType !== "touch") {
-                        d.button === 2 || d.button === 0 && d.ctrlKey ? tA(d.clientX, d.clientY, U(d)) : d.button === 1 ? r("both", d.clientX, d.clientY, U(d)) : d.button === 0 && r("left", d.clientX, d.clientY, U(d));
-                        return
-                    }
-                    const BA = {
-                        x0: d.clientX,
-                        y0: d.clientY,
-                        x: d.clientX,
-                        y: d.clientY,
-                        t: U(d),
-                        drag: !1,
-                        done: !1
-                    };
-                    k.set(d.pointerId, BA),
-                    clearTimeout(O),
-                    k.size === 1 ? (N = BA,
-                    O = setTimeout( () => {
-                        N !== BA || BA.drag || (uV(BA.x, BA.y - u.touchLift, performance.now()),
-                        O = setTimeout( () => {
-                            N === BA && !BA.drag && !BA.done && (BA.done = !0,
-                            tA(BA.x, BA.y - u.touchLift, performance.now()))
-                        }
-                        , pA.longPressMs - 160))
-                    }
-                    , 160)) : k.size === 2 && N && !N.drag && !N.done && BA.t - N.t < 300 ? (N.done = BA.done = !0,
-                    v = {
-                        x: N.x,
-                        y: N.y,
-                        moved: !1
-                    }) : k.size === 3 && v && !v.moved && (v.three = !0)
-                }
-                ),
-                D(p, "keydown", d => {
-                    const BA = /Volume(Up|Down|Mute)$/.exec(d.key || "") || /Volume(Up|Down|Mute)$/.exec(d.code || "");
-                    BA && K(BA[1] === "Up" ? 1 : 0)
-                }
-                ),
-                D(M, "mousedown", d => {
-                    d.button === 1 && d.preventDefault()
-                }
-                ),
-                D(M, "pointerup", d => {
-                    const BA = k.get(d.pointerId);
-                    if (BA) {
-                        if (k.delete(d.pointerId),
-                        v) {
-                            v.moved || (v.moved = !0,
-                            v.three ? r("both", v.x, v.y, U(d)) : tA(v.x, v.y, U(d))),
-                            k.size || (v = N = null);
-                            return
-                        }
-                        BA === N && (clearTimeout(O),
-                        N = null,
-                        !BA.drag && !BA.done && U(d) - BA.t < pA.longPressMs && r("left", BA.x, BA.y, U(d)))
-                    }
-                }
-                ),
-                D(M, "pointercancel", d => {
-                    k.delete(d.pointerId) && (clearTimeout(O),
-                    N = v = null),
-                    e()
-                }
-                ),
-                D(M, "wheel", d => {
-                    if (d.ctrlKey)
-                        return;
-                    const BA = d.deltaMode === 1 ? 16 : d.deltaMode === 2 ? 800 : 1;
-                    $q(d.deltaX * BA, d.deltaY * BA, U(d))
-                }
-                , {
-                    passive: !0
+                const stamp = ev => ev.timeStamp > 0 ? ev.timeStamp : performance.now();
+                listen(target, "pointermove", ev => {
+                    if (ev.pointerType === "touch") return;
+                    const samples = ev.getCoalescedEvents?.();
+                    for (const point of samples?.length ? samples : [ev])
+                        uV(point.clientX, point.clientY, stamp(point));
+                }, {passive:true});
+                listen(target, "pointerdown", ev => {
+                    if (ev.pointerType === "touch" || ev.button < 0 || ev.button > 2) return;
+                    const side = ev.button === 1 ? "both" : ev.button === 2 || ev.ctrlKey ? "right" : "left";
+                    r(side, ev.clientX, ev.clientY, stamp(ev));
                 });
-                const AA = () => (p.defaultView || window).scrollY || 0;
-                let sA = AA()
-                  , RA = -1e9;
-                D(p, "scroll", d => {
-                    const BA = AA()
-                      , WA = U(d)
-                      , x = BA - sA
-                      , iA = WA - RA < 150;
-                    sA = BA,
-                    RA = WA,
-                    iA && $q(0, x, WA)
-                }
-                , {
-                    passive: !0
-                }),
-                D(M, "contextmenu", d => {
-                    d.preventDefault()
-                }
-                ),
-                D(p.documentElement || p, "pointerleave", d => {
-                    d.pointerType !== "touch" && e()
-                }
-                );
-                const cA = p.defaultView || window;
-                return D(cA, "blur", () => {
-                    k.clear(),
-                    N = v = null,
-                    clearTimeout(O),
-                    e()
-                }
-                ),
-                D(p, "visibilitychange", () => {
-                    p.hidden && (k.clear(),
-                    N = v = null,
-                    clearTimeout(O),
-                    e())
-                }
-                ),
-                () => {
-                    clearTimeout(O),
-                    J.forEach(d => d())
-                }
+                listen(doc, "keydown", ev => {
+                    const key = /Volume(Up|Down|Mute)$/.exec(ev.key || "") || /Volume(Up|Down|Mute)$/.exec(ev.code || "");
+                    if (key) K(key[1] === "Up" ? 1 : 0);
+                });
+                listen(target, "mousedown", ev => { if (ev.button === 1) ev.preventDefault(); });
+                listen(target, "wheel", ev => {
+                    if (ev.ctrlKey) return;
+                    const factor = ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 800 : 1;
+                    $q(ev.deltaX * factor, ev.deltaY * factor, stamp(ev));
+                }, {passive:true});
+                listen(target, "contextmenu", ev => ev.preventDefault());
+                listen(doc.documentElement, "pointerleave", ev => { if (ev.pointerType !== "touch") e(); });
+                listen(target, "pointercancel", e);
+                listen(target, "blur", e);
+                listen(doc, "visibilitychange", () => { if (doc.hidden) e(); });
+                return () => off.forEach(fn => fn());
             }
         }
         const fA = {
@@ -6618,7 +6642,7 @@ function createDesktop(field, actions) {
     }
     function move(file, x, y) {
         const {w,h} = slot();
-        // Don't let an icon disappear under the two cat buttons.
+        // Don't let an icon disappear under the cat picker.
         const picker = document.getElementById("cats").getBoundingClientRect();
         if (x < picker.right + 4 && y < picker.bottom + 4 && h > picker.bottom + 4) y = picker.bottom + 4;
         file.x = limit((x-5)/w, 1);
@@ -6857,12 +6881,13 @@ function createDesktop(field, actions) {
         if (keyboard) first.focus({preventScroll:true});
     }
     window.addEventListener("pointerdown", e => {
-        if (e.target.closest(".mm, .mw")) return;
+        if (e.target.closest(".mm, .mw, #gesture-guide")) return;
         closeMenu();
         select(e.target.closest(".file")?.file || null);
     }, true);
     window.addEventListener("keydown", e => {
-        if (e.target.tagName === "INPUT" || e.isComposing) return;
+        if (e.target.tagName === "INPUT" || e.isComposing ||
+            document.getElementById("gesture-guide").hasAttribute("open")) return;
         if (e.key === "Escape") {
             if (menu) closeMenu(true);
             else if (dialog) closeDialog(true);
@@ -6906,6 +6931,410 @@ function createDesktop(field, actions) {
         }
     };
 }
+</script>
+  <script>
+// mobile.js
+"use strict";
+
+// Keep touch paths independent of the mouse's high-speed shake detector.
+// Units below are CSS pixels, milliseconds and metres per second squared.
+const CatMobile = (() => {
+    const HOLD = 380, SLOP = 12, LIFT = 44;
+    const distance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+
+    // The angle swept about the bounding-box centre is stable even for small,
+    // uneven ellipses. Reversals cancel out, so rubbing is a different gesture.
+    function circled(path) {
+        if (path.length < 7) return false;
+        let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+        for (const p of path) {
+            left = Math.min(left, p.x);
+            top = Math.min(top, p.y);
+            right = Math.max(right, p.x);
+            bottom = Math.max(bottom, p.y);
+        }
+        const w = right-left, h = bottom-top;
+        if (Math.min(w,h) < 28 || Math.min(w,h) < .38 * Math.max(w,h)) return false;
+        const cx = (left+right)/2, cy = (top+bottom)/2;
+        let last, arc = 0, travel = 0, middle = 0;
+        for (const p of path) {
+            const x = (p.x-cx)/w, y = (p.y-cy)/h;
+            if (x*x + y*y < .025) { middle++; continue; }
+            const angle = Math.atan2(y,x);
+            if (last != null) {
+                const turn = Math.atan2(Math.sin(angle-last),Math.cos(angle-last));
+                // Crossing through the middle of a scribble is not an orbit.
+                if (Math.abs(turn) > 2.45) return false;
+                arc += turn;
+                travel += Math.abs(turn);
+            }
+            last = angle;
+        }
+        return middle <= path.length*.12 && Math.abs(arc) >= Math.PI*1.47 &&
+            Math.abs(arc) > .72*travel;
+    }
+
+    // Project a stroke on its natural axis. Three passes with two reversals
+    // suffice, even if the finger curves a little or the event rate is low.
+    function rubbing(path) {
+        if (path.length < 4) return null;
+        let minX=Infinity, minY=Infinity, maxX=-Infinity, maxY=-Infinity;
+        for (const p of path) {
+            minX=Math.min(minX,p.x); maxX=Math.max(maxX,p.x);
+            minY=Math.min(minY,p.y); maxY=Math.max(maxY,p.y);
+        }
+        const axis = (maxX-minX >= maxY-minY) ? "x" : "y";
+        if (Math.max(maxX-minX,maxY-minY) < 18) return null;
+        let start=path[0], tip=start, dir=0;
+        const strokes = [];
+        for (const p of path) {
+            if (!dir) {
+                if (Math.abs(p[axis]-start[axis]) < 9) continue;
+                dir=Math.sign(p[axis]-start[axis]);
+                tip=p;
+            } else if (dir*(p[axis]-tip[axis]) >= 0) tip=p;
+            else if (dir*(tip[axis]-p[axis]) >= 10) {
+                if (Math.abs(tip[axis]-start[axis]) >= 17) strokes.push([start,tip]);
+                start=tip; tip=p; dir=-dir;
+            }
+        }
+        if (Math.abs(tip[axis]-start[axis]) >= 17) strokes.push([start,tip]);
+        if (strokes.length < 3) return null;
+        const three=strokes.slice(-3);
+        const dt = tip.t - three[0][0].t;
+        if (dt > 1950) return null;
+        const displacements=three.map(([a,b]) => [b.x-a.x,b.y-a.y]);
+        const lengths=displacements.map(v=>Math.hypot(...v));
+        for (let i=1;i<3;i++) {
+            const [x,y]=displacements[i], [u,v]=displacements[i-1];
+            if (x*u+y*v > -.53*lengths[i]*lengths[i-1]) return null;
+        }
+        const total=lengths[0]+lengths[1]+lengths[2];
+        return dt <= 640 && total >= 55 && total >= dt*.16 ? "spinFall" : "purr360";
+    }
+
+    function createTouch(actions, clock = window) {
+        const points = new Map();
+        let session = null, timer;
+        function clear() {
+            clock.clearTimeout(timer);
+            timer = null;
+        }
+        function reset() {
+            clear();
+            points.clear();
+            session = null;
+        }
+        function paw(side, point) {
+            clear();
+            const s=session;
+            s.mode="done";
+            const aim = s.yarn || point;
+            actions.paw(side, aim.x, aim.y, !!s.yarn);
+        }
+        function down(point, yarn = false) {
+            if (points.has(point.id)) return;
+            points.set(point.id, {...point});
+            clear();
+            if (!session) {
+                const s=session = {start:point, mode:"tap", path:[point], yarn:yarn ? point : null};
+                timer=clock.setTimeout(() => {
+                    if (s === session && s.mode === "tap" && points.size === 1) paw("right",s.start);
+                }, HOLD);
+                return;
+            }
+            const s = session;
+            if (s.mode === "grip" || s.mode === "done") return;
+            if (yarn && !s.yarn) s.yarn=point;
+            if (points.size === 2) {
+                // No narrow simultaneity window. A second finger can join a drag.
+                s.mode="pair";
+                s.pairStart=point.t;
+                s.origin=center();
+                s.lastCenter=s.origin;
+            }
+        }
+        function center() {
+            const [a,b]=points.values();
+            return {x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+        }
+        function move(point) {
+            const s=session;
+            if (!s || !points.has(point.id) || s.mode === "done") return;
+            points.set(point.id,point);
+            if (s.mode === "pair" || s.mode === "roll") {
+                if (points.size < 2) return;
+                const c=center();
+                if (s.mode === "pair" && distance(c,s.origin) < 9) return;
+                s.mode="roll";
+                const dx=s.lastCenter.x-c.x, dy=s.lastCenter.y-c.y;
+                s.lastCenter=c;
+                if (dx || dy) actions.roll(dx*3,dy*3);
+                return;
+            }
+            if (point.id !== s.start.id) return;
+            if (s.mode === "tap") {
+                if (distance(point,s.start) < SLOP) return;
+                clear();
+                s.mode = s.yarn ? "grip" : "walk";
+            }
+            if (s.mode === "grip") { actions.grip(point); return; }
+            const path=s.path;
+            if (distance(path[path.length-1],point) >= 3) {
+                path.push(point);
+                while (path.length > 150 || path[0].t < point.t-2150) path.shift();
+                const effect = circled(path) ? "spinFall" : rubbing(path);
+                if (effect) {
+                    s.mode="done";
+                    actions.trick(effect);
+                    return;
+                }
+            }
+            actions.walk(point.x,point.y - LIFT);
+        }
+        function up(point, cancelled=false) {
+            if (!points.has(point.id)) return;
+            const s=session;
+            clear();
+            if (cancelled) { reset(); return; }
+            // Some browsers deliver the final part of a quick swipe only at lift-off.
+            if (s.mode !== "grip" && distance(points.get(point.id), point) > 1) move(point);
+            if (s.mode === "pair" && point.t-s.pairStart <= 480) paw("both",s.origin);
+            else if (s.mode === "tap") paw(point.t-s.start.t >= HOLD ? "right" : "left",s.start);
+            s.mode="done"; // ignore the second lift of the same gesture
+            points.delete(point.id);
+            if (!points.size) reset();
+        }
+        return {down,move,up,reset,has:id => points.has(id),
+            get active() { return points.size > 0; },
+            get onYarn() { return !!session?.yarn && (session.mode === "tap" || session.mode === "pair"); }
+        };
+    }
+
+    function vector(data) {
+        if (!data) return null;
+        const a=[data.x,data.y,data.z];
+        return a.some(Number.isFinite) ? a.map(n => Number.isFinite(n) ? n : 0) : null;
+    }
+    // Look for two opposing impulses, rather than the phone's static orientation.
+    // One shake is enough for purring. A second, separate shake triggers a fall.
+    function createShake() {
+        let gravity, impulse, previous, quietSince, armed, lastShake, blockedUntil;
+        function reset() {
+            gravity = impulse = null;
+            previous = lastShake = -Infinity;
+            quietSince = null;
+            armed = true;
+            blockedUntil = 0;
+        }
+        reset();
+        function sample(event, t) {
+            const linear=vector(event.acceleration);
+            const raw=vector(event.accelerationIncludingGravity);
+            if (!linear && !raw) return null;
+            const dt=t-previous;
+            if (dt > 500 || dt < 0) { impulse=null; gravity=null; armed=true; }
+            previous=t;
+            let filtered;
+            if (raw) {
+                if (!gravity) gravity=raw.slice();
+                const alpha = 1 - Math.exp(-Math.min(100,Math.max(1,dt))/340);
+                filtered = raw.map((v,i) => {
+                    gravity[i] += alpha*(v-gravity[i]);
+                    return v-gravity[i];
+                });
+            }
+            // A few implementations give a zero vector instead of null.
+            const native = linear && (Math.hypot(...linear) > .04 || !filtered);
+            const v = native ? linear : filtered;
+            const magnitude=Math.hypot(...v);
+            const threshold=native ? 2.05 : 2.65;
+            if (t<blockedUntil) return null;
+            if (magnitude < threshold*.55) {
+                if (quietSince == null) quietSince=t;
+                if (t-quietSince >= 85) armed=true;
+                return null;
+            }
+            if (quietSince != null && t-quietSince >= 85) armed=true;
+            quietSince=null;
+            if (magnitude < threshold || t-lastShake < 450 || !armed) return null;
+            if (!impulse || t-impulse.t > 390) {
+                impulse={v,t,magnitude};
+                return null;
+            }
+            if (t-impulse.t < 45) return null;
+            const dot=v.reduce((sum,n,i)=>sum+n*impulse.v[i],0);
+            if (dot > -.45*magnitude*impulse.magnitude) return null;
+            impulse=null;
+            armed=false;
+            if (t-lastShake <= 2000) {
+                lastShake=-Infinity;
+                blockedUntil=t+3800;
+                return "spinFall";
+            }
+            lastShake=t;
+            return "purr360";
+        }
+        return {sample, reset};
+    }
+    function motionControl(host, doc, button, status, blocked, play) {
+        const shake=createShake();
+        let enabled=false, listening=false, probe=0, ready=false, generation=0;
+        const update=(message, failed=false) => {
+            status.textContent=message;
+            status.classList.toggle("problem",failed);
+            button.setAttribute("aria-pressed",String(enabled));
+            button.textContent=enabled ? "Вимкнути" : "Увімкнути";
+            doc.getElementById("gestures").classList.toggle("motion-on",enabled && ready);
+        };
+        function onMotion(event) {
+            if (!enabled || doc.hidden) return;
+            if (!ready) {
+                if (!vector(event.acceleration) && !vector(event.accelerationIncludingGravity)) return;
+                ready=true;
+                host.clearTimeout(probe);
+                update("Датчик працює. Закрий меню та спробуй.");
+            }
+            if (blocked()) { shake.reset(); return; }
+            const reaction=shake.sample(event,host.performance.now());
+            if (reaction) play(reaction);
+        }
+        function stop() {
+            if (listening) host.removeEventListener("devicemotion", onMotion);
+            host.clearTimeout(probe);
+            listening=ready=false;
+            shake.reset();
+        }
+        function disable(message="",failed=false) {
+            generation++;
+            enabled=false;
+            button.disabled=false;
+            stop();
+            update(message,failed);
+        }
+        function listen() {
+            if (!enabled || listening || doc.hidden) return;
+            listening=true;
+            update("Чекаю на дані датчика…");
+            host.addEventListener("devicemotion",onMotion,{passive:true});
+            probe=host.setTimeout(() => {
+                if (!ready) disable("Немає даних. Перевір доступ до руху в браузері або скористайся жестами.",true);
+            },4000);
+        }
+        async function toggle() {
+            if (enabled) { disable(); return; }
+            if (button.disabled) return;
+            if (host.isSecureContext === false) {
+                update("Для датчика відкрий сайт через HTTPS. Жести працюють і без нього.",true);
+                return;
+            }
+            const api=host.DeviceMotionEvent;
+            if (!api && !("ondevicemotion" in host)) {
+                update("Датчик недоступний у цьому браузері. Скористайся жестами.",true);
+                return;
+            }
+            const attempt=++generation;
+            button.disabled=true;
+            try {
+                // iOS requires this call synchronously inside the button's click.
+                if (typeof api?.requestPermission === "function") {
+                    const result=await api.requestPermission();
+                    if (attempt !== generation) return;
+                    if (result !== "granted") {
+                        disable("Немає дозволу на доступ до датчика. Перевір дозволи сайту або скористайся жестами.",true);
+                        return;
+                    }
+                }
+                enabled=true;
+                listen();
+            } catch {
+                disable("Браузер не надав доступу до руху. Усі жести доступні.",true);
+            } finally { button.disabled=false; }
+        }
+        button.addEventListener("click",toggle);
+        doc.addEventListener("visibilitychange", () => { if (doc.hidden) stop(); else listen(); });
+        host.addEventListener("pagehide",stop);
+        host.addEventListener("pageshow",listen);
+        return {disable};
+    }
+
+    // Tapping any preview is also a one-handed alternative to its gesture.
+    function guide({cat, reducedMotion, blocked, play, showButton}) {
+        const button=document.getElementById("gestures");
+        const dialog=document.getElementById("gesture-guide");
+        const full=document.getElementById("full-motion");
+        const coarse=matchMedia("(any-pointer: coarse)");
+        const motion=motionControl(window,document,document.getElementById("motion-toggle"),
+            document.getElementById("motion-status"),blocked,play);
+        function updatePreference() {
+            document.getElementById("motion-preference").hidden=!reducedMotion.matches;
+            cat.setReducedMotion(reducedMotion.matches && !full.checked);
+        }
+        full.addEventListener("change",updatePreference);
+        reducedMotion.addEventListener("change",updatePreference);
+        updatePreference();
+
+        const clips={
+            pawLeft:  [.28, -.25, .53, 49],
+            pawRight: [.28,  .25, .53, 49],
+            pawBoth:  [.26,  0,   .53, 49],
+            roll:     [.79, -1,   .56, 48],
+            spinFall: [.73, -.57, .47, 47],
+            purr360:  [.20, -.5,  .47, 50]
+        };
+        function draw() {
+            for (const el of dialog.querySelectorAll("[data-trick]")) {
+                const name=el.dataset.trick;
+                const [t,yaw,scale,y]=clips[name];
+                const pose=CatClips.clips[name].pose(t,yaw);
+                pose.root.yaw+=yaw;
+                const canvas=el.querySelector("canvas");
+                canvas.width=156;
+                canvas.height=112;
+                const ctx=canvas.getContext("2d");
+                ctx.scale(2,2);
+                CatRig.draw(ctx,pose,{x:39,y,scale,coat:CatRig.coat,view:[0,0,78,56]});
+            }
+        }
+        function close() {
+            button.setAttribute("aria-expanded","false");
+            if (dialog.close) dialog.close();
+            else dialog.removeAttribute("open");
+        }
+        function open() {
+            if (dialog.hasAttribute("open")) return;
+            draw();
+            button.setAttribute("aria-expanded","true");
+            if (dialog.showModal) dialog.showModal();
+            else dialog.setAttribute("open","");
+            dialog.scrollTop=0;
+        }
+        button.addEventListener("click",open);
+        dialog.addEventListener("close",()=>button.setAttribute("aria-expanded","false"));
+        document.getElementById("close-guide").addEventListener("click",close);
+        dialog.addEventListener("click",e=>{
+            const example=e.target.closest("[data-trick]");
+            if (example) {
+                close();
+                play(example.dataset.trick);
+            } else if (e.target === dialog) {
+                const r=dialog.getBoundingClientRect();
+                if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) close();
+            }
+        });
+        function reveal() {
+            if (button.hidden) {
+                button.hidden=false;
+                showButton();
+            }
+        }
+        if (coarse.matches || navigator.maxTouchPoints > 0) reveal();
+        coarse.addEventListener("change",e=>{ if (e.matches) reveal(); });
+        document.addEventListener("pointerdown",e=>{ if (e.pointerType==="touch") reveal(); },true);
+        return {motion, open};
+    }
+    return {createTouch, createShake, motionControl, guide, circled, rubbing};
+})();
 </script>
   <script>
 // app.js
@@ -7085,11 +7514,11 @@ function createDesktop(field, actions) {
     });
     cat.on("state", sound.change);
     cat.on("meow", ({loud}) => sound.meow(loud));
-    reducedMotion.addEventListener("change", () => cat.setReducedMotion(reducedMotion.matches));
 
     let loading = 0;
     window.addEventListener("keydown", e => {
-        if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey ||
+        if (document.getElementById("gesture-guide").hasAttribute("open") ||
+            e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey ||
             e.isComposing || e.target.matches?.("input,textarea,[contenteditable]")) return;
         if (e.code === "KeyM") cat.meow(e.shiftKey ? 0 : 1);
         else if (e.code === "KeyS") sound.toggle();
@@ -7107,7 +7536,7 @@ function createDesktop(field, actions) {
     });
 
     // Handle files and yarn before the controller sees ordinary field gestures.
-    const ui = "#cats, .mw, .mm, input";
+    const ui = "#cats, .mw, .mm, input, #gesture-guide";
     let drag = null, pointer = null, previous = null, frame = null;
     let targetedHit = 0, aboveYarn = false, aiming = false;
     const pulses = [];
@@ -7119,7 +7548,7 @@ function createDesktop(field, actions) {
     function startGrip() {
         if (!drag || drag.holding) return;
         const lift = drag.touch ? 44 : 0;
-        cat.pointerMove(drag.x, drag.y-lift, now());
+        cat.pointerMove(drag.x, drag.y-lift, now(), !drag.touch);
         drag.holding = cat.grab(drag.file ? {height:2} :
             {height:ball.r * 1.45/scale(), dy:ball.r*cosTilt});
         if (!drag.file) ball.vx = ball.vy = ball.vz = 0;
@@ -7128,22 +7557,72 @@ function createDesktop(field, actions) {
         targetedHit = now()+900;
         cat.press(side, x, y, now());
     }
+    let lastTouch = -Infinity;
+    const play = effect => {
+        if (!drag && cat.state !== "spinFall") cat.trigger(effect);
+    };
+    const finger = CatMobile.createTouch({
+        paw(side,x,y,onBall) {
+            targetedHit = onBall ? now()+900 : 0;
+            cat.press(side,x,y,now(),false);
+        },
+        walk(x,y) { cat.pointerMove(x,y,now(),false); },
+        roll(dx,dy) { cat.scroll(dx,dy,now()); },
+        trick: play,
+        grip(p) {
+            if (!drag) {
+                drag = { id:p.id, target:field, file:null, touch:true, moved:true,
+                         holding:false, age:0, timer:null };
+            }
+            drag.x=p.x;
+            drag.y=p.y;
+            if (!drag.holding) startGrip();
+            else cat.pointerMove(p.x,p.y-44,now(),false);
+        }
+    });
+    CatMobile.guide({
+        cat, reducedMotion, play, showButton: () => desktop.resize(),
+        blocked: () => drag || finger.active || now()-lastTouch < 250 ||
+            cat.state === "spinFall" || document.querySelector("#gesture-guide[open], .mw, .mm")
+    });
+    function contact(e, id = e.pointerId) {
+        return {id, x:e.clientX, y:e.clientY, t:e.timeStamp || now()};
+    }
+    function capture(target, id) {
+        try { target.setPointerCapture?.(id); } catch { /* Contact already ended. */ }
+    }
     document.addEventListener("pointerdown", e => {
         const file = e.target.closest(".file")?.file;
         const touch = e.pointerType === "touch";
-        if (!touch) pointer = {x:e.clientX, y:e.clientY};
+        if (touch) {
+            lastTouch = now();
+            pointer = null;
+            aiming = false;
+        } else pointer = {x:e.clientX, y:e.clientY};
         if (e.target.closest(ui) || drag) {
             e.stopPropagation();
             return;
         }
-        if (!file && !overYarn(e.clientX, e.clientY, touch ? 18 : 11)) return;
+        if (touch && (!file || finger.active)) {
+            e.stopPropagation();
+            const hit = overYarn(e.clientX,e.clientY,18);
+            if (!finger.active) cat.pointerLeave();
+            if (hit) {
+                targetedHit = 0;
+                ball.vx = ball.vz = 0;
+            }
+            finger.down(contact(e),hit);
+            capture(field,e.pointerId);
+            return;
+        }
+        if (!file && !overYarn(e.clientX, e.clientY, 11)) return;
         e.stopPropagation();
         if (e.button !== 0 || e.ctrlKey) {
             if (!file) swat(e.button === 1 ? "both" : "right", e.clientX, e.clientY);
             return;
         }
         const target = file ? file.el : field;
-        target.setPointerCapture(e.pointerId);
+        capture(target,e.pointerId);
         drag = {
             id:e.pointerId, target, file, touch, x:e.clientX, y:e.clientY,
             startX:e.clientX, startY:e.clientY, dx:target.offsetLeft-e.clientX,
@@ -7159,6 +7638,14 @@ function createDesktop(field, actions) {
         const touch = e.pointerType === "touch";
         pointer = touch ? null : {x:e.clientX, y:e.clientY};
         aiming = !touch && !e.target.closest(ui + ", .file");
+        if (touch && finger.has(e.pointerId)) {
+            e.stopPropagation();
+            for (const sample of e.getCoalescedEvents?.() || []) {
+                finger.move(contact(sample,e.pointerId));
+            }
+            finger.move(contact(e));
+            return;
+        }
         if (!drag) {
             if (e.target.closest(ui) && !touch) e.stopPropagation();
             // Approach an icon from below when there is no room above it.
@@ -7182,14 +7669,14 @@ function createDesktop(field, actions) {
             desktop.move(drag.file, drag.x + drag.dx, drag.y + drag.dy);
         }
         if (drag.moved && !drag.holding) startGrip();
-        if (drag.holding) cat.pointerMove(drag.x, drag.y - (touch ? 44 : 0), e.timeStamp);
+        if (drag.holding) cat.pointerMove(drag.x, drag.y - (touch ? 44 : 0), now(), !touch);
     }, {passive:true});
     function release(e) {
         if (!drag || (e && drag.id !== e.pointerId)) return;
         const d = drag;
         drag = null;
         clearTimeout(d.timer);
-        if (d.target.hasPointerCapture(d.id)) d.target.releasePointerCapture(d.id);
+        if (d.target.hasPointerCapture?.(d.id)) d.target.releasePointerCapture(d.id);
         if (d.holding) cat.drop();
         const confirmed = e?.type === "pointerup";
         if (d.file) {
@@ -7206,13 +7693,29 @@ function createDesktop(field, actions) {
         }
     }
     for (const name of ["pointerup","pointercancel","lostpointercapture"]) {
-        document.addEventListener(name, release);
+        document.addEventListener(name, e => {
+            if (finger.has(e.pointerId)) {
+                lastTouch = now();
+                finger.up(contact(e), name !== "pointerup");
+            }
+            release(e);
+        });
     }
+    // Keep multi-touch play on the field without affecting scrollable dialogs.
+    field.addEventListener("touchmove", e => {
+        if (finger.active && e.cancelable) e.preventDefault();
+    }, {passive:false});
     document.addEventListener("wheel", e => {
-        if (e.target.closest(".mw, .mm")) e.stopPropagation();
+        if (e.target.closest(".mw, .mm, #gesture-guide")) e.stopPropagation();
     }, {passive:true});
     document.documentElement.addEventListener("pointerleave", () => { pointer = null; });
-    window.addEventListener("blur", () => { release(); pointer = null; });
+    function cancelInput() {
+        finger.reset();
+        release();
+        pointer = null;
+        lastTouch = now();
+    }
+    window.addEventListener("blur",cancelInput);
     cat.attach(window);
 
     cat.on("hit", ({side, x, y}) => {
@@ -7267,7 +7770,7 @@ function createDesktop(field, actions) {
             const tz = clamp(y/sinTilt, yarn.box.z0, yarn.box.z1);
             yarn.carry(ball.x + (tx-ball.x)*speed, ball.z + (tz-ball.z)*speed, dt);
             previous = null;
-        } else if ((drag && !drag.file) || (pointer && overYarn(pointer.x,pointer.y,34)) ||
+        } else if (finger.onYarn || (drag && !drag.file) || (pointer && overYarn(pointer.x,pointer.y,34)) ||
                    targetedHit > now()) previous = null;
         else bump(f,dt);
         aboveYarn = !!(holding && grip) || (aboveYarn && (!!grip ||
@@ -7278,7 +7781,7 @@ function createDesktop(field, actions) {
     // Track just the painted areas, so an idle cat doesn't clear a whole 4K surface.
     let dirty = [], lastTime = 0, resized = 0;
     function resize() {
-        release();
+        cancelInput();
         width = Math.max(1, field.clientWidth);
         height = Math.max(1, field.clientHeight);
         pixelRatio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(16000000 / (width*height)));
@@ -7302,7 +7805,7 @@ function createDesktop(field, actions) {
     window.visualViewport?.addEventListener("resize", scheduleResize);
     document.addEventListener("visibilitychange", () => {
         lastTime = 0;
-        if (document.hidden) release();
+        if (document.hidden) cancelInput();
     });
     function paintEffects(dt, f, shifted) {
         for (let i = pulses.length-1; i >= 0; i--) {
