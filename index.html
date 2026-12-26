@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#eaeaea">
-  <title>котик</title>
+  <title>meow</title>
+  <meta name="application-name" content="meow">
+  <meta name="apple-mobile-web-app-title" content="meow">
+  <meta property="og:title" content="meow">
   <meta name="description" content="Котик бігає за пальцем або курсором, грається з клубком і засинає, коли ти відпочиваєш.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221.57%202.11%2061.39%2061.39%22%3E%3Cpath%20d%3D%22M9%206C8%205%206%206%206%208L9%2041C10%2050%2018%2054%2027%2053L38%2052C41%2056%2045%2060%2051%2060C56%2060%2060%2056%2058%2052C57%2050%2054%2050%2053%2052C52%2054%2049%2053%2047%2050C52%2045%2053%2039%2051%2033L52%2017C52%2014%2049%2013%2047%2015L37%2024C34%2023%2031%2023%2028%2024Z%22%20fill%3D%22%23f6f6f3%22%20stroke%3D%22%23f6f6f3%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%206C8%205%206%206%206%208L9%2041C10%2050%2018%2054%2027%2053L38%2052C41%2056%2045%2060%2051%2060C56%2060%2060%2056%2058%2052C57%2050%2054%2050%2053%2052C52%2054%2049%2053%2047%2050C52%2045%2053%2039%2051%2033L52%2017C52%2014%2049%2013%2047%2015L37%2024C34%2023%2031%2023%2028%2024Z%22%20fill%3D%22%23050505%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9b53a%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2237%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2236%22%20r%3D%224.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20x%3D%2250%22%20y%3D%2279%22%20font-size%3D%2280%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E🐱%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
   <style>
 :root {
     color-scheme: light;
@@ -520,8 +525,8 @@ noscript { display: block; margin: 40vh auto; text-align: center }
       <button type="button" data-trick="pawRight"><canvas aria-hidden="true"></canvas><b>Права лапка</b><span>Утримуй 0,4 с</span></button>
       <button type="button" data-trick="pawBoth"><canvas aria-hidden="true"></canvas><b>Обидві лапки</b><span>Тап двома пальцями</span></button>
       <button type="button" data-trick="roll"><canvas aria-hidden="true"></canvas><b>Перекид</b><span>Проведи двома пальцями</span></button>
-      <button type="button" data-trick="spinFall"><canvas aria-hidden="true"></canvas><b>Оберт і падіння</b><span>Намалюй коло</span></button>
-      <button type="button" data-trick="purr360"><canvas aria-hidden="true"></canvas><b>Муркотіння</b><span>Повільно води туди-сюди</span></button>
+      <button type="button" data-trick="spinFall"><canvas aria-hidden="true"></canvas><b>Оберт і падіння</b><span>Два широкі кола в один бік</span></button>
+      <button type="button" data-trick="purr360"><canvas aria-hidden="true"></canvas><b>Муркотіння</b><span>Двічі повільно туди й назад</span></button>
     </div>
     <section id="motion-box">
       <header>
@@ -535,7 +540,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
   </dialog>
   <script>
 // cat.js
-/* Cat cursor · @bitan_builds. Adapted from the supplied version for the standalone playground. */
+/* meow · adapted from the original playground by @bitan_builds. */
 "use strict";
 
 // Pose interpolation
@@ -6312,7 +6317,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
 </script>
   <script>
 // yarn.js
-/* Cat cursor · @bitan_builds. Adapted from the supplied version for the standalone playground. */
+/* meow · adapted from the original playground by @bitan_builds. */
 "use strict";
 function createYarn() {
     const B = Math.PI * 2;
@@ -6336,6 +6341,8 @@ function createYarn() {
         z0: 0,
         z1: 1
     };
+    // The loose ball rebounds inside the field. The held ball may peek out.
+    const held = {};
     let h = !1;
     const g = [];
     for (let t = 0; t < 3; t++)
@@ -6362,6 +6369,13 @@ function createYarn() {
         A.tail = [],
         A.vx = A.vz = A.vy = A.y = 0);
         const D = A.r + 8;
+        // Convert the projected centre back to floor coordinates. Keep most of
+        // the ball visible even if the paw reaches past an edge or a corner.
+        const inset = A.r * .45;
+        held.x0 = t + inset;
+        held.x1 = t + Q - inset;
+        held.z0 = (M + A.r * z + inset) / $;
+        held.z1 = (p + A.r * z - inset) / $;
         if (i.x0 = t + D,
         i.x1 = t + Q - D - A.r * .4,
         i.z0 = (M + A.r * (1 + z) + 5) / $,
@@ -6408,6 +6422,8 @@ function createYarn() {
         A.vz *= J / p)
     }
     function m(t, Q, M) {
+        t = rq(t, held.x0, held.x1);
+        Q = rq(Q, held.z0, held.z1);
         const p = t - A.x
           , J = Q - A.z
           , u = 1 - Math.exp(-M / .06)
@@ -6577,7 +6593,7 @@ function createYarn() {
 </script>
   <script>
 // sounds.js
-/* Cat cursor · @bitan_builds. Adapted from the supplied version for the standalone playground. */
+/* meow · adapted from the original playground by @bitan_builds. */
 // Original sound effects, embedded so the page also runs from disk.
 "use strict";
 const catSamples = {
@@ -6942,75 +6958,109 @@ const CatMobile = (() => {
     const HOLD = 380, SLOP = 12, LIFT = 44;
     const distance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
 
-    // The angle swept about the bounding-box centre is stable even for small,
-    // uneven ellipses. Reversals cancel out, so rubbing is a different gesture.
-    function circled(path) {
-        if (path.length < 7) return false;
+    // Only a sustained gesture should interrupt ordinary following. Record a
+    // single continuous path in CSS pixels, independent of device pixel ratio.
+    const HISTORY_MS = 3000, PAUSE_MS = 280;
+    const minDiameter = 70;
+    const fullTurn = Math.PI * 2;
+
+    function boundsOf(path) {
         let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
-        for (const p of path) {
-            left = Math.min(left, p.x);
-            top = Math.min(top, p.y);
-            right = Math.max(right, p.x);
-            bottom = Math.max(bottom, p.y);
+        for (const point of path) {
+            left = Math.min(left,point.x);
+            right = Math.max(right,point.x);
+            top = Math.min(top,point.y);
+            bottom = Math.max(bottom,point.y);
         }
-        const w = right-left, h = bottom-top;
-        if (Math.min(w,h) < 28 || Math.min(w,h) < .38 * Math.max(w,h)) return false;
-        const cx = (left+right)/2, cy = (top+bottom)/2;
-        let last, arc = 0, travel = 0, middle = 0;
+        return {cx:(left+right)/2, cy:(top+bottom)/2, w:right-left, h:bottom-top};
+    }
+
+    function circled(path, box) {
+        if (path.length < 16) return false;
+        const duration = path[path.length-1].t - path[0].t;
+        if (duration < 520 || duration > HISTORY_MS) return false;
+        const {cx,cy,w,h} = box || boundsOf(path);
+        const minor = Math.min(w,h);
+        if (minor < minDiameter || minor < .53*Math.max(w,h)) return false;
+
+        // About two revolutions in the same direction, with a little tolerance
+        // for where the finger lifts. A single loop can never be enough.
+        let last, arc = 0, travel = 0;
         for (const p of path) {
             const x = (p.x-cx)/w, y = (p.y-cy)/h;
-            if (x*x + y*y < .025) { middle++; continue; }
+            if (x*x+y*y < .038) return false;
             const angle = Math.atan2(y,x);
             if (last != null) {
-                const turn = Math.atan2(Math.sin(angle-last),Math.cos(angle-last));
-                // Crossing through the middle of a scribble is not an orbit.
-                if (Math.abs(turn) > 2.45) return false;
-                arc += turn;
-                travel += Math.abs(turn);
+                let delta = angle-last;
+                if (delta > Math.PI) delta -= fullTurn;
+                if (delta < -Math.PI) delta += fullTurn;
+                if (Math.abs(delta) > 1.82) return false;
+                arc += delta;
+                travel += Math.abs(delta);
             }
             last = angle;
         }
-        return middle <= path.length*.12 && Math.abs(arc) >= Math.PI*1.47 &&
-            Math.abs(arc) > .72*travel;
+        return Math.abs(arc) >= fullTurn*1.90 && Math.abs(arc) >= .88*travel;
     }
 
-    // Project a stroke on its natural axis. Three passes with two reversals
-    // suffice, even if the finger curves a little or the event rate is low.
-    function rubbing(path) {
-        if (path.length < 4) return null;
-        let minX=Infinity, minY=Infinity, maxX=-Infinity, maxY=-Infinity;
-        for (const p of path) {
-            minX=Math.min(minX,p.x); maxX=Math.max(maxX,p.x);
-            minY=Math.min(minY,p.y); maxY=Math.max(maxY,p.y);
-        }
-        const axis = (maxX-minX >= maxY-minY) ? "x" : "y";
-        if (Math.max(maxX-minX,maxY-minY) < 18) return null;
-        let start=path[0], tip=start, dir=0;
+    // Count actual passes between turning points, not pointer events. Reject
+    // curved passes so a circle cannot get mistaken for slow petting midway.
+    function rubbing(path, box) {
+        if (path.length < 5) return null;
+        const {w,h} = box || boundsOf(path);
+        if (Math.max(w,h) < 27) return null;
+        const axis = w >= h ? "x" : "y";
         const strokes = [];
-        for (const p of path) {
+        let start = path[0], tip = start, dir = 0;
+        let travel = 0, startAt = 0, tipAt = 0;
+        function finish() {
+            const dx = tip.x-start.x, dy = tip.y-start.y;
+            const length = Math.hypot(dx,dy);
+            const dt = tip.t-start.t;
+            const prev = strokes[strokes.length-1];
+            if (prev && dx*prev.dx + dy*prev.dy > -.8*length*prev.length) strokes.length=0;
+            if (length >= 38 && length >= .86*(tipAt-startAt) && dt > 0) {
+                strokes.push({dx,dy,length,dt});
+            } else strokes.length=0;
+        }
+        for (let i=1;i<path.length;i++) {
+            const p = path[i];
+            travel += distance(path[i-1],p);
             if (!dir) {
-                if (Math.abs(p[axis]-start[axis]) < 9) continue;
-                dir=Math.sign(p[axis]-start[axis]);
-                tip=p;
-            } else if (dir*(p[axis]-tip[axis]) >= 0) tip=p;
-            else if (dir*(tip[axis]-p[axis]) >= 10) {
-                if (Math.abs(tip[axis]-start[axis]) >= 17) strokes.push([start,tip]);
-                start=tip; tip=p; dir=-dir;
+                if (Math.abs(p[axis]-start[axis]) < 10) continue;
+                dir = Math.sign(p[axis]-start[axis]);
             }
+            const forward = dir*(p[axis]-tip[axis]);
+            if (forward < 0 && forward > -14) continue;
+            if (forward <= -14) {
+                finish();
+                start=tip;
+                startAt=tipAt;
+                dir=-dir;
+            }
+            tip=p;
+            tipAt=travel;
         }
-        if (Math.abs(tip[axis]-start[axis]) >= 17) strokes.push([start,tip]);
-        if (strokes.length < 3) return null;
-        const three=strokes.slice(-3);
-        const dt = tip.t - three[0][0].t;
-        if (dt > 1950) return null;
-        const displacements=three.map(([a,b]) => [b.x-a.x,b.y-a.y]);
-        const lengths=displacements.map(v=>Math.hypot(...v));
-        for (let i=1;i<3;i++) {
-            const [x,y]=displacements[i], [u,v]=displacements[i-1];
-            if (x*u+y*v > -.53*lengths[i]*lengths[i-1]) return null;
+        finish();
+        if (strokes.length < 4) return null;
+
+        function matches(count,minLength,minTime,maxTime,check) {
+            if (strokes.length < count) return false;
+            let length = 0, duration = 0;
+            for (const s of strokes.slice(-count)) {
+                if (s.length < minLength || s.dt < minTime || s.dt > maxTime) return false;
+                length += s.length;
+                duration += s.dt;
+            }
+            return check(length,duration);
         }
-        const total=lengths[0]+lengths[1]+lengths[2];
-        return dt <= 640 && total >= 55 && total >= dt*.16 ? "spinFall" : "purr360";
+        // Three deliberate back-and-forth sweeps for a spin. A failed fast
+        // swipe must not silently turn into the purring animation instead.
+        if (matches(6,55,45,330,(length,ms) =>
+            ms >= 420 && ms <= 1550 && length >= Math.max(360,ms*.30))) return "spinFall";
+        if (matches(4,38,175,850,(length,ms) =>
+            ms >= 1050 && ms <= 2850 && length <= ms*.25)) return "purr360";
+        return null;
     }
 
     function createTouch(actions, clock = window) {
@@ -7080,10 +7130,13 @@ const CatMobile = (() => {
             }
             if (s.mode === "grip") { actions.grip(point); return; }
             const path=s.path;
-            if (distance(path[path.length-1],point) >= 3) {
+            const last=path[path.length-1];
+            if (distance(last,point) >= 3) {
+                if (point.t-last.t > PAUSE_MS || point.t < last.t) path.length=0;
                 path.push(point);
-                while (path.length > 150 || path[0].t < point.t-2150) path.shift();
-                const effect = circled(path) ? "spinFall" : rubbing(path);
+                while (path.length > 420 || path[0].t < point.t-HISTORY_MS) path.shift();
+                const box = boundsOf(path);
+                const effect = circled(path,box) ? "spinFall" : rubbing(path,box);
                 if (effect) {
                     s.mode="done";
                     actions.trick(effect);
@@ -7338,7 +7391,7 @@ const CatMobile = (() => {
 </script>
   <script>
 // app.js
-/* Standalone playground, adapted from Cat cursor · @bitan_builds. */
+/* meow · adapted from the original playground by @bitan_builds. */
 (() => {
     "use strict";
     const field = document.getElementById("playground");
@@ -7545,10 +7598,16 @@ const CatMobile = (() => {
         return Math.hypot(p.x-x, p.y-y) <= ball.r+extra ||
             ball.tail.some(t => Math.hypot(t.x-x, t.z*sinTilt-y) <= 11);
     }
+    function moveGrip() {
+        // A finger usually sits below the ball. Ease away that offset near
+        // the bottom so the player can reach the last part of the field.
+        const lift = !drag.touch ? 0 : drag.file ? 44 :
+            clamp((height - drag.y - 8) * .45, 0, 44);
+        cat.pointerMove(drag.x, drag.y-lift, now(), !drag.touch);
+    }
     function startGrip() {
         if (!drag || drag.holding) return;
-        const lift = drag.touch ? 44 : 0;
-        cat.pointerMove(drag.x, drag.y-lift, now(), !drag.touch);
+        moveGrip();
         drag.holding = cat.grab(drag.file ? {height:2} :
             {height:ball.r * 1.45/scale(), dy:ball.r*cosTilt});
         if (!drag.file) ball.vx = ball.vy = ball.vz = 0;
@@ -7577,7 +7636,7 @@ const CatMobile = (() => {
             drag.x=p.x;
             drag.y=p.y;
             if (!drag.holding) startGrip();
-            else cat.pointerMove(p.x,p.y-44,now(),false);
+            else moveGrip();
         }
     });
     CatMobile.guide({
@@ -7668,8 +7727,8 @@ const CatMobile = (() => {
             drag.file.el.classList.add("drag");
             desktop.move(drag.file, drag.x + drag.dx, drag.y + drag.dy);
         }
-        if (drag.moved && !drag.holding) startGrip();
-        if (drag.holding) cat.pointerMove(drag.x, drag.y - (touch ? 44 : 0), now(), !touch);
+        if (drag.holding) moveGrip();
+        else if (drag.moved) startGrip();
     }, {passive:true});
     function release(e) {
         if (!drag || (e && drag.id !== e.pointerId)) return;
@@ -7740,6 +7799,13 @@ const CatMobile = (() => {
 
     // The cat's body nudges the ball unless the player is aiming at it.
     function bump(f, dt) {
+        const {x0,x1,z0,z1} = yarn.box;
+        // Let the strand and ball settle after an edge drag. Otherwise the
+        // cat's body can keep pushing the ball back out of a tight corner.
+        if (ball.x < x0 || ball.x > x1 || ball.z < z0 || ball.z > z1) {
+            previous = null;
+            return;
+        }
         const z = f.y / sinTilt, angle = f.pose.root.yaw;
         const dx = ball.x - (f.x + Math.sin(angle)*6*f.scale);
         const dz = ball.z - (z + Math.cos(angle)*6*f.scale);
@@ -7748,8 +7814,8 @@ const CatMobile = (() => {
         if (previous && dist < radius && ball.y < 1.5*ball.r) {
             const nx = dx/dist, nz = dz/dist;
             const speed = ((f.x-previous.x)/dt-ball.vx)*nx + ((z-previous.z)/dt-ball.vz)*nz;
-            ball.x += nx * (radius-dist);
-            ball.z += nz * (radius-dist);
+            ball.x = clamp(ball.x + nx * (radius-dist), x0, x1);
+            ball.z = clamp(ball.z + nz * (radius-dist), z0, z1);
             if (speed > 0) yarn.push(nx*speed*1.12,nz*speed*1.12,speed > 500 ? 90 : 0);
         }
         previous = {x:f.x,z};
@@ -7766,9 +7832,7 @@ const CatMobile = (() => {
                 x += (f.grip.x + Math.sin(angle)*ball.r*.85 - x)*grip;
                 y += (f.grip.y + Math.cos(angle)*ball.r*.85*sinTilt - y)*grip;
             }
-            const tx = clamp(x, yarn.box.x0, yarn.box.x1);
-            const tz = clamp(y/sinTilt, yarn.box.z0, yarn.box.z1);
-            yarn.carry(ball.x + (tx-ball.x)*speed, ball.z + (tz-ball.z)*speed, dt);
+            yarn.carry(ball.x + (x-ball.x)*speed, ball.z + (y/sinTilt-ball.z)*speed, dt);
             previous = null;
         } else if (finger.onYarn || (drag && !drag.file) || (pointer && overYarn(pointer.x,pointer.y,34)) ||
                    targetedHit > now()) previous = null;
