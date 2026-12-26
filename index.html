@@ -37,6 +37,7 @@ html, body, #playground {
 body { font: 14px/1.4 system-ui, sans-serif; color: #050505 }
 #playground { position: fixed; inset: 0; touch-action: none }
 #cat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5 }
+#cat.carrying { z-index: 9 }
 button, input { font: inherit; color: inherit }
 button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation }
 button:focus-visible { outline: 2px solid #1673db; outline-offset: 4px }
@@ -2649,7 +2650,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
             }
             const i = A > 3
               , h = i ? 1 : 2
-              , g = fA(r);
+              , g = F.rig || fA(r);
             return fq(g, r, !1),
             e.save(),
             e.translate(F.x || 0, F.y || 0),
@@ -5257,6 +5258,8 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                 const Q = kA;
                 return kA = {
                     on: !0,
+                    yarn: !!t.yarn,
+                    caught: false,
                     g: Q ? Q.g : 0,
                     h: t.height || 0,
                     dy: t.dy || 0,
@@ -5809,8 +5812,10 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                 if (R && T(VA, t),
                 kA) {
                     const xA = !I && NA(qA - o.x, AA - o.z) < IA + 34;
+                    // A quick change of direction must not open the paws mid-drag.
+                    if (kA.yarn && kA.on && xA && Sq === "idle") kA.caught = true;
                     if (kA.t += t,
-                    kA.g += ((kA.on && xA && Sq === "idle" ? 1 : 0) - kA.g) * (1 - vA(-t / .075)),
+                    kA.g += ((kA.on && (xA || kA.caught) && Sq === "idle" ? 1 : 0) - kA.g) * (1 - vA(-t / .075)),
                     Sq === "spinFall" || !kA.on && kA.g < .01)
                         kA = null;
                     else {
@@ -5899,6 +5904,7 @@ noscript { display: block; margin: 40vh auto; text-align: center }
                         y: GA.y
                     },
                     grip: kA && kA.g > .02 ? {
+                        yarn: kA.yarn,
                         x: Hq(kA.x),
                         y: jq(kA.z),
                         g: kA.g,
@@ -6374,8 +6380,10 @@ function createYarn() {
         const inset = A.r * .45;
         held.x0 = t + inset;
         held.x1 = t + Q - inset;
-        held.z0 = (M + A.r * z + inset) / $;
-        held.z1 = (p + A.r * z - inset) / $;
+        held.y0 = M + inset;
+        held.y1 = p - inset;
+        held.z0 = (held.y0 + A.r * z) / $;
+        held.z1 = (held.y1 + A.r * z) / $;
         if (i.x0 = t + D,
         i.x1 = t + Q - D - A.r * .4,
         i.z0 = (M + A.r * (1 + z) + 5) / $,
@@ -6581,6 +6589,7 @@ function createYarn() {
     return {
         b: A,
         box: i,
+        held,
         bounds: E,
         push: G,
         step: W,
@@ -7609,7 +7618,7 @@ const CatMobile = (() => {
         if (!drag || drag.holding) return;
         moveGrip();
         drag.holding = cat.grab(drag.file ? {height:2} :
-            {height:ball.r * 1.45/scale(), dy:ball.r*cosTilt});
+            {yarn:true, height:ball.r * 1.45/scale(), dy:ball.r*cosTilt});
         if (!drag.file) ball.vx = ball.vy = ball.vz = 0;
     }
     function swat(side, x, y) {
@@ -7820,19 +7829,60 @@ const CatMobile = (() => {
         }
         previous = {x:f.x,z};
     }
+    // Resolve the displayed position once. A held ball is attached to the
+    // projected paws of the same pose that the renderer uses for this frame.
+    function placeCat(f) {
+        const s = f.scale;
+        const x = clamp(f.x, Math.min(width*.5,37*s), width-37*s);
+        const y = clamp(f.y, Math.min(height*.7,94*s), height-14*s);
+        if (!f.grip?.yarn) return {...f,x,y};
+
+        const yaw = f.pose.root.yaw;
+        const ahead = Math.cos(yaw);
+        const u = clamp(f.grip.g/.8,0,1);
+        const mix = u*u*(3-2*u);
+        // At the top, reach up instead of hiding the ball behind the head.
+        const high = clamp((94-f.y/s)/63,0,1);
+        const reach = high*high*(3-2*high)*mix;
+        const up = reach*clamp(.5-ahead*.9,0,1);
+        if (reach) {
+            const pose = f.pose;
+            pose.chest.y += 10*reach;
+            pose.chest.z += 6*reach;
+            pose.head.y -= 7*up;
+            pose.head.z -= 7*up;
+            pose.legFL.y += 21*reach;
+            pose.legFR.y += 21*reach;
+        }
+        const rig = CatRig.solve(f.pose);
+        const left = CatRig.project(rig.legFL.foot);
+        const right = CatRig.project(rig.legFR.foot);
+        const dx = (left.x+right.x)*s/2 + Math.sin(yaw)*ball.r*.73;
+        const dy = (left.y+right.y)*s/2 + ((.55+ahead*.28)*(1-reach)-.72*reach)*ball.r;
+
+        // Intersect both sets of bounds before positioning either object.
+        // Ease the constraint in and out as the paws pick up and release.
+        const limit = yarn.held;
+        const holdX = clamp(x,limit.x0-dx,limit.x1-dx);
+        const holdY = clamp(Math.min(Math.max(y,f.y),height-6*s),limit.y0-dy,limit.y1-dy);
+        const contact = {x:holdX+dx, y:holdY+dy, mix};
+        return {...f,rig,contact,x:x+(holdX-x)*mix,y:y+(holdY-y)*mix};
+    }
     function updateYarn(f, dt) {
         const holding = drag && !drag.file && drag.holding;
         const grip = f.grip?.g || 0;
         if (holding) {
             drag.age += dt;
-            const angle = f.pose.root.yaw;
-            const speed = Math.max(1-Math.exp(-dt/.035), Math.min(1,drag.age/.3));
-            let x = f.hotspot.x, y = f.hotspot.y + ball.r*cosTilt;
-            if (grip) {
-                x += (f.grip.x + Math.sin(angle)*ball.r*.85 - x)*grip;
-                y += (f.grip.y + Math.cos(angle)*ball.r*.85*sinTilt - y)*grip;
+            // Only the initial pickup lags. Once caught, the ball must never
+            // trail the rendered paws, even on a fast drag or direction change.
+            const speed = Math.max(1-Math.exp(-dt/.035), Math.min(1,drag.age/.3), f.contact?.mix || 0);
+            let {x,y} = f.hotspot;
+            if (f.contact) {
+                x += (f.contact.x-x)*f.contact.mix;
+                y += (f.contact.y-y)*f.contact.mix;
             }
-            yarn.carry(ball.x + (x-ball.x)*speed, ball.z + (y/sinTilt-ball.z)*speed, dt);
+            const groundZ = (y+ball.r*cosTilt)/sinTilt;
+            yarn.carry(ball.x + (x-ball.x)*speed, ball.z + (groundZ-ball.z)*speed, dt);
             previous = null;
         } else if (finger.onYarn || (drag && !drag.file) || (pointer && overYarn(pointer.x,pointer.y,34)) ||
                    targetedHit > now()) previous = null;
@@ -7907,21 +7957,22 @@ const CatMobile = (() => {
         }
         const dt = Math.min(.05, Math.max(.001, (t-(lastTime || t-16))/1000));
         lastTime = t;
-        const f = frame = cat.update(dt, now());
+        const raw = cat.update(dt, now());
+        // Keep the paws and yarn visible over the coat picker until the cat lets go.
+        const carrying = !!raw.grip?.yarn;
+        if (carrying !== !!frame?.grip?.yarn) canvas.classList.toggle("carrying", carrying);
+        const f = frame = placeCat(raw);
         sound.update(f.state);
         updateYarn(f, dt);
         for (const [l,top,r,bottom] of dirty) {
             ctx.clearRect(Math.floor(l)-2,Math.floor(top)-2,Math.ceil(r-l)+5,Math.ceil(bottom-top)+5);
         }
         dirty.length = 0;
-        const s = f.scale;
-        // Keep the face visible without shrinking the actual pointer or ball bounds.
-        const x = clamp(f.x, Math.min(width*.5,37*s), width - 37*s);
-        const y = clamp(f.y, Math.min(height*.7,94*s), height - 14*s);
-        paintEffects(dt,f,Math.abs(x-f.x)+Math.abs(y-f.y) > 10);
+        const {x,y,scale:s} = f;
+        paintEffects(dt,f,Math.abs(x-raw.x)+Math.abs(y-raw.y) > 10);
         const front = !aboveYarn && ball.z*sinTilt > y;
         if (!front) yarn.draw(ctx);
-        CatRig.draw(ctx,f.pose,{x,y,scale:s,view:[0,0,width,height]});
+        CatRig.draw(ctx,f.pose,{x,y,scale:s,rig:f.rig,view:[0,0,width,height]});
         if (front) yarn.draw(ctx);
         dirty.push([x-142*s,y-190*s,x+142*s,y+90*s], yarn.box2());
         requestAnimationFrame(render);
